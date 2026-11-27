@@ -1,0 +1,56 @@
+# DVS128 split reported in dissertation Table 4.2.
+# The authors' split is recording-level; train and validation user lists overlap.
+dataset: DVS128_Gesture
+split_unit: recording
+splits:
+  train:
+    - user01
+    - user02
+    - user03
+    - user04
+    - user05
+    - user06
+    - user07
+    - user08
+    - user09
+    - user10
+    - user11
+    - user12
+    - user13
+    - user14
+    - user15
+    - user16
+    - user17
+    - user18
+    - user19
+    - user20
+    - user21
+    - user22
+    - user23
+  validation:
+    - user01
+    - user02
+    - user03
+    - user04
+    - user06
+    - user10
+    - user11
+    - user12
+    - user13
+    - user15
+    - user16
+    - user18
+    - user19
+    - user21
+    - user22
+  test:
+    - user24
+    - user25
+    - user26
+    - user27
+    - user28
+    - user29
+notes:
+  - Users may appear in both train and validation because different recordings under different lighting conditions were assigned to each split.
+  - No individual recording is shared between train and validation.
+  - Do not interpret this as a subject-independent split.

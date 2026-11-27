@@ -1,0 +1,52 @@
+# Experiment settings stated in the dissertation for EvT+ trained from scratch.
+# This is configuration metadata, not a checkpoint or a record of observed results.
+model: EvT+
+dataset: EHWGesture
+input:
+  segment_duration_seconds: 6
+  resolution: [320, 240]
+  speed_conditions: [slow, normal, fast]
+  speed_condition_applies_to: [FT, OC, PS]
+  without_speed_condition: [NOSE, TR]
+  chunk_length_ms: 24
+  clip_length_ms: 1298
+  patch_size: 10
+  k: 3
+  max_events: 256000
+  min_activations_per_patch: 7.5
+  drop_token: 0.15
+  crop_size_fraction: 0.75
+  sample_repetitions: 2
+  horizontal_flip: false
+  rotation_degrees: 0
+  shift_crop: true
+  balance_classes: false
+  patch_by_last_k: true
+training:
+  initialization: random
+  pretrained_checkpoint: null
+  max_epochs: 320
+  batch_size: 16
+  workers: 0
+  pin_memory: false
+  optimizer: AdamW
+  learning_rate: 0.0003
+  scheduler: OneCycleLR
+  scheduler_pct_start: 0.1
+  scheduler_final_div_factor: 10
+  scheduler_steps_per_epoch: 1
+  weight_decay: 0.01
+  gradient_clip_value: 0.5
+  precision: 32
+  gradient_accumulation_steps: 1
+  stochastic_weight_averaging: false
+  online_label_smoothing: false
+  early_stopping_monitor: val_loss_total
+  early_stopping_patience: 30
+  checkpoint_selection_metric: val_acc
+  seed: 0
+  deterministic_algorithms: true
+hardware:
+  operating_system: Linux
+  gpu: NVIDIA RTX 4090
+split_config: ehwgesture_subject_split.yaml

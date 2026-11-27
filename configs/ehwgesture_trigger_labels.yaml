@@ -1,0 +1,17 @@
+# Trigger label names and evaluation policy reported in dissertation Sections 3.2.2 and 3.4.2.1.
+# Annotation CSV files are not included.
+dataset: EHWGesture
+trigger_annotations:
+  FT: [tapping]
+  OC: [open, closed]
+  PS: [palm, forehand]
+  NOSE: [inward, outward]
+  TR: []
+evaluation:
+  model: EvT-OG
+  split: test
+  expected_test_samples: 199
+  resolution: [320, 240]
+  window_center: annotated_trigger_closest_to_temporal_center
+  classes_without_trigger: [TR]
+  training_or_validation_use: false

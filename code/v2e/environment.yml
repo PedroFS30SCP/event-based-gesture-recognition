@@ -1,0 +1,29 @@
+name: v2e_py37_cuda117
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7.12
+  - pip=24.0
+  - cudatoolkit=11.7.1
+  - pytorch=1.13.1
+  - torchvision=0.14.1
+  - numpy=1.21.6
+  - scipy=1.7.3
+  - opencv=4.10.0
+  - h5py=3.8.0
+  - numba=0.56.4
+  - matplotlib=3.5.3
+  - scikit-image=0.19.3
+  - pillow=9.5.0
+  - tqdm=4.67.3
+  - pyyaml=6.0
+  - pip:
+      - argcomplete==2.0.0
+      - dv-processing==1.7.9
+      - easygui==0.98.3
+      - engineering-notation==0.6.0
+      - imageio==2.31.2
+      - plyer==2.1.0
+      - screeninfo==0.8.1
